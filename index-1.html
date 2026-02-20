@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>flippa.lol — The World's Most Honest Website Marketplace</title>
+  <meta name="description" content="Buy and sell websites you'll never fix. Where motivated sellers meet optimistic buyers. Just needs the right owner.™">
+  <meta property="og:title" content="flippa.lol — The World's Most Honest Website Marketplace">
+  <meta property="og:description" content="The only website marketplace with radical transparency about what these things are actually worth.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --bg:       #030303;
+      --s1:       #0A0A0A;
+      --s2:       #111;
+      --b1:       #1A1A1A;
+      --b2:       #282828;
+      --b3:       #383838;
+      --txt:      #EDE9E0;
+      --m1:       #6E6E6E;
+      --m2:       #3E3E3E;
+      --acc:      #BEFF00;
+      --red:      #FF3B3B;
+      --blue:     #4F7EFF;
+      --grn:      #23D18B;
+      --org:      #F97316;
+      --ylw:      #FFD700;
+      --r:        3px;
+      --fdisp:    'Syne', sans-serif;
+      --fmono:    'IBM Plex Mono', monospace;
+      --fserif:   'Libre Baskerville', serif;
+    }
+
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--fmono); background: var(--bg); color: var(--txt); overflow-x: hidden; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--acc); color: #000; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--b3); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--acc); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: var(--fmono); }
+    img { display: block; max-width: 100%; }
+
+    /* ─── LAYOUT ─── */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 88px 24px; }
+    .section-sm { padding: 64px 24px; }
+
+    /* ─── GRAIN ─── */
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      opacity: .4;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.04'/%3E%3C/svg%3E");
+      background-size: 160px;
+    }
+
+    /* ─── KEYFRAMES ─── */
+    @keyframes ticker    { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @keyframes blink     { 0%,100%{opacity:1} 50%{opacity:0} }
+    @keyframes scan      { from{top:-15%} to{top:110%} }
+    @keyframes fadeUp    { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes countUp   { from{opacity:0;transform:scale(.88)} to{opacity:1;transform:scale(1)} }
+    @keyframes confFall  { from{transform:translateY(-8px) rotate(0deg);opacity:1} to{transform:translateY(260px) rotate(720deg);opacity:0} }
+    @keyframes pulseRing { 0%,100%{box-shadow:0 0 0 0 rgba(190,255,0,.35)} 50%{box-shadow:0 0 0 9px rgba(190,255,0,0)} }
+    @keyframes glitch    {
+      0%,100% { clip-path:inset(100% 0 0 0); transform:none }
+      4%  { clip-path:inset(0 0 88% 0); transform:translate(-3px,0) }
+      8%  { clip-path:inset(55% 0 32% 0); transform:translate(3px,0) }
+      12% { clip-path:inset(100% 0 0 0); transform:none }
+    }
+    @keyframes slideDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── BREAKING BANNER ─── */
+    #breaking {
+      background: var(--red); padding: 7px 20px;
+      display: flex; align-items: center; gap: 12px; overflow: hidden;
+      border-bottom: 1px solid rgba(0,0,0,.2);
+    }
+    #breaking .tag {
+      flex-shrink: 0; background: #fff; color: var(--red);
+      font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 2px;
+    }
+    #breaking-txt { font-size: 11px; letter-spacing: .05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .3s; }
+
+    /* ─── NAV ─── */
+    #nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(3,3,3,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--b1);
+      height: 60px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--fdisp); font-weight: 800; font-size: 18px; letter-spacing: -.04em;
+      cursor: pointer; display: flex; align-items: center; gap: 1px;
+      user-select: none;
+    }
+    .nav-logo-lol { color: var(--acc); }
+    .nav-live {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 10px; color: var(--m1); letter-spacing: .06em;
+      border: 1px solid var(--b2); padding: 4px 10px; border-radius: 99px;
+      margin-left: 12px;
+    }
+    .nav-live .dot { width: 5px; height: 5px; background: var(--grn); border-radius: 50%; animation: blink 1.8s infinite; }
+    .nav-left { display: flex; align-items: center; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--m1);
+      transition: color .2s; white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--txt); }
+    .nav-links a.active { color: var(--txt); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .btn-nav {
+      background: var(--acc); color: #000; border: none; cursor: pointer;
+      padding: 8px 16px; border-radius: var(--r); font-size: 12px; font-weight: 500;
+      letter-spacing: .05em; transition: opacity .2s, transform .15s; white-space: nowrap;
+    }
+    .btn-nav:hover { opacity: .88; transform: translateY(-1px); }
+    #hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    #hamburger span { display: block; width: 20px; height: 2px; background: var(--txt); border-radius: 2px; transition: transform .3s, opacity .3s; }
+    #hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #hamburger.open span:nth-child(2) { opacity: 0; }
+    #hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── MOBILE MENU ─── */
+    #mobile-menu {
+      display: none; position: fixed; top: 60px; left: 0; right: 0; bottom: 0;
+      background: var(--bg); z-index: 190; padding: 24px;
+      flex-direction: column; gap: 4px;
+      border-top: 1px solid var(--b1);
+      animation: slideDown .25s ease both;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--m1);
+      padding: 14px 0; border-bottom: 1px solid var(--b1); transition: color .2s;
+    }
+    #mobile-menu a:hover { color: var(--txt); }
+    #mobile-menu .btn-nav { margin-top: 16px; padding: 14px; text-align: center; font-size: 14px; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: calc(92vh - 60px); display: flex; align-items: center;
+      padding: 80px 24px 72px; position: relative; overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .hero-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 65% 55% at 75% 15%, rgba(190,255,0,.04) 0%, transparent 60%),
+                  radial-gradient(ellipse 55% 50% at 15% 85%, rgba(255,59,59,.04) 0%, transparent 55%);
+    }
+    .hero-scan {
+      position: absolute; left: 0; right: 0; height: 120px;
+      background: linear-gradient(transparent, rgba(190,255,0,.012), transparent);
+      animation: scan 8s linear infinite; pointer-events: none;
+    }
+    .hero-inner { position: relative; max-width: 960px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--b2); border-radius: 99px;
+      padding: 5px 14px 5px 10px; margin-bottom: 32px;
+      font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--m1);
+    }
+    .hero-eyebrow .live-dot { width: 6px; height: 6px; background: var(--grn); border-radius: 50%; animation: blink 1.6s infinite; }
+    .hero-h1 {
+      font-family: var(--fdisp); font-weight: 800;
+      font-size: clamp(52px, 9.5vw, 108px);
+      line-height: .9; letter-spacing: -.05em;
+      margin-bottom: 12px; position: relative;
+    }
+    .hero-h1::after {
+      content: attr(data-text); position: absolute; inset: 0;
+      color: var(--red); animation: glitch 9s 3s infinite;
+      clip-path: inset(100% 0 0 0); pointer-events: none;
+    }
+    .hero-h1-italic {
+      display: block;
+      font-family: var(--fserif); font-style: italic; font-weight: 400;
+      color: var(--acc); font-size: clamp(44px, 8vw, 90px); letter-spacing: -.02em;
+      margin-bottom: 10px;
+    }
+    .hero-tagline {
+      font-family: var(--fserif); font-style: italic; font-size: clamp(14px, 2vw, 18px);
+      color: var(--m1); margin-top: 20px; margin-bottom: 36px; line-height: 1.55;
+    }
+    .hero-tagline strong { color: var(--txt); font-style: normal; font-family: var(--fmono); font-weight: 400; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--acc); color: #000; border: none; cursor: pointer;
+      padding: 12px 22px; border-radius: var(--r); font-size: 13px; font-weight: 500;
+      letter-spacing: .04em; transition: transform .15s, box-shadow .15s;
+      box-shadow: 3px 3px 0 rgba(190,255,0,.25);
+    }
+    .btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 rgba(190,255,0,.3); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: var(--txt);
+      border: 1px solid var(--b3); cursor: pointer;
+      padding: 12px 22px; border-radius: var(--r); font-size: 13px; letter-spacing: .04em;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--txt); }
+    .hero-stats {
+      display: flex; flex-wrap: wrap; gap: 0;
+      border: 1px solid var(--b2); border-radius: var(--r); overflow: hidden;
+      width: fit-content;
+    }
+    .hero-stat {
+      padding: 16px 24px; border-right: 1px solid var(--b2);
+      transition: background .2s;
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat:hover { background: var(--s1); }
+    .hero-stat-num {
+      font-family: var(--fdisp); font-weight: 800; font-size: clamp(18px, 3vw, 26px);
+      letter-spacing: -.04em; line-height: 1; color: var(--txt);
+    }
+    .hero-stat-num .acc { color: var(--acc); }
+    .hero-stat-lbl { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--m1); margin-top: 4px; }
+
+    /* ─── TICKER ─── */
+    #ticker { background: var(--s1); border-top: 1px solid var(--b1); border-bottom: 1px solid var(--b1); padding: 10px 0; overflow: hidden; }
+    .ticker-track { display: flex; white-space: nowrap; animation: ticker 38s linear infinite; }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item { display: inline-flex; align-items: center; gap: 10px; padding: 0 28px; font-size: 12px; }
+    .ti-name { color: var(--txt); }
+    .ti-price { color: var(--acc); font-weight: 500; }
+    .ti-pct { font-size: 10px; }
+    .ti-pct.up { color: var(--grn); }
+    .ti-pct.down { color: var(--red); }
+    .ti-note { color: var(--m1); font-style: italic; font-size: 10px; }
+    .ti-sep { color: var(--b3); }
+
+    /* ─── TRUST ─── */
+    #trust { padding: 20px 24px; border-bottom: 1px solid var(--b1); }
+    .trust-inner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+    .trust-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--m2); white-space: nowrap; }
+    .trust-divider { width: 1px; height: 16px; background: var(--b2); flex-shrink: 0; }
+    .trust-logos { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .trust-logo { font-size: 11px; color: var(--m2); letter-spacing: .04em; }
+
+    /* ─── LABEL + TITLE PATTERN ─── */
+    .eyebrow { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); margin-bottom: 12px; }
+    .big-title { font-family: var(--fdisp); font-weight: 800; font-size: clamp(28px, 5vw, 48px); letter-spacing: -.035em; line-height: 1; margin-bottom: 14px; }
+    .big-title em { font-family: var(--fserif); font-style: italic; font-weight: 400; }
+    .sub-copy { color: var(--m1); font-size: 13px; line-height: 1.85; max-width: 440px; }
+
+    /* ─── LISTINGS ─── */
+    #listings { background: var(--bg); }
+    .listings-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
+    .listings-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-tag {
+      font-size: 11px; padding: 5px 12px; border-radius: 99px;
+      border: 1px solid var(--b2); color: var(--m1); cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s; letter-spacing: .04em;
+    }
+    .filter-tag:hover, .filter-tag.active { border-color: var(--acc); color: var(--acc); background: rgba(190,255,0,.05); }
+    .listings-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .listing-card {
+      background: var(--s1); border: 1px solid var(--b1); border-radius: var(--r);
+      padding: 22px; cursor: pointer; position: relative; overflow: hidden;
+      transition: border-color .25s, transform .2s, box-shadow .2s;
+      display: flex; flex-direction: column;
+    }
+    .listing-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(190,255,0,.03), transparent); opacity: 0; transition: opacity .3s; }
+    .listing-card:hover { transform: translate(-2px,-3px); border-color: rgba(190,255,0,.2); box-shadow: 4px 4px 0 rgba(190,255,0,.06); }
+    .listing-card:hover::before { opacity: 1; }
+    .listing-card.featured { border-color: rgba(190,255,0,.12); background: #0D0D0D; }
+    .card-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: var(--r); margin-bottom: 14px;
+      width: fit-content;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .card-emoji { font-size: 28px; line-height: 1; }
+    .card-timer { font-size: 10px; color: var(--red); letter-spacing: .06em; animation: blink 1.4s infinite; text-align: right; }
+    .card-timer-val { font-weight: 500; }
+    .card-name { font-family: var(--fdisp); font-weight: 700; font-size: 15px; line-height: 1.25; margin-bottom: 5px; }
+    .card-tagline { font-size: 12px; color: #888; line-height: 1.55; margin-bottom: 9px; }
+    .card-desc { font-size: 11.5px; color: var(--m2); line-height: 1.7; margin-bottom: 14px; flex: 1; }
+    .card-desc em { color: var(--m1); font-style: italic; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+    .card-tag { font-size: 10px; padding: 3px 8px; border-radius: 2px; background: var(--bg); border: 1px solid var(--b2); color: var(--m2); letter-spacing: .04em; }
+    .card-foot { border-top: 1px solid var(--b1); padding-top: 14px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+    .card-price { font-family: var(--fdisp); font-weight: 800; font-size: 22px; letter-spacing: -.04em; line-height: 1; }
+    .card-revenue { font-size: 11px; color: var(--m1); margin-top: 3px; }
+    .card-multiple { font-size: 10px; color: var(--red); margin-top: 2px; }
+    .btn-buy {
+      background: var(--txt); color: var(--bg); border: none; cursor: pointer;
+      padding: 8px 14px; border-radius: 2px; font-size: 12px; font-weight: 500;
+      letter-spacing: .04em; white-space: nowrap; flex-shrink: 0;
+      transition: background .2s, color .2s;
+    }
+    .btn-buy:hover { background: var(--acc); color: #000; }
+
+    /* ─── CALCULATOR ─── */
+    #calculator { background: var(--s1); border-top: 1px solid var(--b1); border-bottom: 1px solid var(--b1); }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; max-width: 1200px; margin: 0 auto; }
+    .calc-form { max-width: 480px; }
+    .calc-note { font-size: 12px; color: var(--m1); line-height: 1.85; margin-bottom: 28px; }
+    .field-label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--m1); margin-bottom: 7px; }
+    .field { margin-bottom: 16px; }
+    .calc-input, .calc-select {
+      width: 100%; background: var(--bg); border: 1px solid var(--b2); color: var(--txt);
+      padding: 11px 14px; font-size: 14px; border-radius: var(--r); outline: none;
+      transition: border-color .2s; appearance: none;
+    }
+    .calc-input:focus, .calc-select:focus { border-color: var(--acc); }
+    .calc-input::placeholder { color: var(--m2); }
+    .calc-select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236E6E6E' fill='none' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .btn-calc {
+      width: 100%; background: var(--acc); color: #000; border: none; cursor: pointer;
+      padding: 13px; font-size: 13px; font-weight: 600; letter-spacing: .06em;
+      border-radius: var(--r); margin-top: 4px;
+      animation: pulseRing 2.5s infinite;
+      transition: opacity .2s;
+    }
+    .btn-calc:hover { opacity: .88; }
+    .calc-result-wrap { position: relative; }
+    .calc-result-box {
+      background: var(--bg); border: 1px solid var(--b2); border-radius: var(--r);
+      min-height: 256px; padding: 32px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      transition: border-color .3s;
+    }
+    .calc-result-box.has-result { border-color: rgba(190,255,0,.25); }
+    .result-placeholder { font-size: 13px; color: var(--m2); line-height: 1.9; }
+    .result-congrats { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--m1); margin-bottom: 8px; }
+    .result-value { font-family: var(--fdisp); font-weight: 800; font-size: clamp(36px,6vw,52px); letter-spacing: -.05em; color: var(--acc); line-height: 1; animation: countUp .4s ease both; }
+    .result-subtitle { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--m1); margin-top: 8px; margin-bottom: 20px; }
+    .result-breakdown { border-top: 1px solid var(--b1); padding-top: 16px; text-align: left; width: 100%; }
+    .result-breakdown p { font-size: 11px; color: var(--m1); line-height: 1.85; }
+    .result-breakdown strong { color: var(--acc); }
+    .result-share {
+      margin-top: 16px; width: 100%;
+      background: var(--s1); border: 1px solid var(--b2); color: var(--txt);
+      padding: 9px; border-radius: 2px; font-size: 11px; letter-spacing: .06em;
+      cursor: pointer; transition: border-color .2s, color .2s;
+    }
+    .result-share:hover { border-color: var(--acc); color: var(--acc); }
+    .result-warn { font-size: 10px; color: var(--m2); margin-top: 12px; font-style: italic; }
+    #confetti-box { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: var(--r); }
+    .conf { position: absolute; top: 0; border-radius: 2px; animation: confFall var(--dur) var(--delay) ease-out both; }
+
+    /* ─── HOW IT WORKS ─── */
+    #how { background: var(--bg); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 48px; border: 1px solid var(--b1); border-radius: var(--r); overflow: hidden; }
+    .step {
+      padding: 32px 24px; border-right: 1px solid var(--b1);
+      transition: background .2s; position: relative;
+    }
+    .step:last-child { border-right: none; }
+    .step:hover { background: var(--s1); }
+    .step-num { font-family: var(--fdisp); font-weight: 800; font-size: 52px; color: var(--acc); opacity: .1; line-height: 1; margin-bottom: 16px; }
+    .step-icon { font-size: 22px; margin-bottom: 14px; }
+    .step-title { font-family: var(--fdisp); font-weight: 700; font-size: 15px; margin-bottom: 10px; line-height: 1.2; }
+    .step-desc { font-size: 12px; color: var(--m1); line-height: 1.8; }
+    .step-connector { position: absolute; right: -13px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--b3); z-index: 1; }
+
+    /* ─── SOCIAL PROOF STRIP ─── */
+    #proof-strip { background: var(--s2); border-top: 1px solid var(--b1); border-bottom: 1px solid var(--b1); padding: 40px 24px; }
+    .proof-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; max-width: 1200px; margin: 0 auto; }
+    .proof-item { padding: 0 32px; border-right: 1px solid var(--b1); text-align: center; }
+    .proof-item:first-child { padding-left: 0; }
+    .proof-item:last-child { border-right: none; }
+    .proof-num { font-family: var(--fdisp); font-weight: 800; font-size: 36px; letter-spacing: -.04em; color: var(--txt); line-height: 1; margin-bottom: 6px; }
+    .proof-num .acc { color: var(--acc); }
+    .proof-label { font-size: 11px; color: var(--m1); letter-spacing: .08em; text-transform: uppercase; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--bg); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 40px; }
+    .testi-card { background: var(--s1); border: 1px solid var(--b1); border-radius: var(--r); padding: 24px; transition: border-color .2s; display: flex; flex-direction: column; }
+    .testi-card:hover { border-color: var(--b3); }
+    .testi-stars { color: var(--ylw); font-size: 12px; letter-spacing: 2px; margin-bottom: 14px; }
+    .testi-quote { font-family: var(--fserif); font-style: italic; font-size: 14px; line-height: 1.75; color: var(--txt); margin-bottom: 20px; flex: 1; }
+    .testi-detail { font-size: 10px; color: var(--m2); letter-spacing: .06em; margin-bottom: 16px; }
+    .testi-author { display: flex; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid var(--b1); }
+    .testi-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--s2); border: 1px solid var(--b2); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .testi-name { font-size: 13px; font-weight: 500; }
+    .testi-handle { font-size: 11px; color: var(--m1); margin-top: 1px; }
+
+    /* ─── BLOG ─── */
+    #blog { background: var(--s1); border-top: 1px solid var(--b1); border-bottom: 1px solid var(--b1); }
+    .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--b1); margin-top: 40px; border: 1px solid var(--b1); border-radius: var(--r); overflow: hidden; }
+    .blog-card { background: var(--bg); padding: 28px; transition: background .2s; cursor: pointer; }
+    .blog-card:hover { background: var(--s2); }
+    .blog-cat { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); margin-bottom: 10px; }
+    .blog-title { font-family: var(--fdisp); font-weight: 700; font-size: 16px; line-height: 1.3; margin-bottom: 12px; }
+    .blog-excerpt { font-size: 12px; color: var(--m1); line-height: 1.8; margin-bottom: 20px; }
+    .blog-meta { display: flex; align-items: center; justify-content: space-between; }
+    .blog-date { font-size: 10px; color: var(--m2); letter-spacing: .06em; }
+    .blog-read { font-size: 11px; color: var(--acc); letter-spacing: .06em; }
+
+    /* ─── FAQ ─── */
+    #faq { background: var(--bg); }
+    .faq-wrap { max-width: 720px; margin-top: 40px; }
+    .faq-item { border-top: 1px solid var(--b1); }
+    .faq-item:last-child { border-bottom: 1px solid var(--b1); }
+    .faq-trigger {
+      width: 100%; background: none; border: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; padding: 18px 0; text-align: left; color: var(--txt);
+      font-size: 14px; line-height: 1.5; transition: color .2s;
+    }
+    .faq-trigger:hover { color: var(--acc); }
+    .faq-item.open .faq-trigger { color: var(--acc); }
+    .faq-icon { font-size: 20px; color: var(--acc); flex-shrink: 0; transition: transform .3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-body-inner { overflow: hidden; }
+    .faq-answer { font-size: 13px; color: var(--m1); line-height: 1.85; padding-bottom: 18px; }
+
+    /* ─── CTA SECTION ─── */
+    #cta { background: var(--acc); padding: 80px 24px; text-align: center; position: relative; overflow: hidden; }
+    #cta::before { content: 'flippa.lol'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--fdisp); font-weight: 800; font-size: 18vw; color: rgba(0,0,0,.06); letter-spacing: -.05em; pointer-events: none; white-space: nowrap; }
+    .cta-inner { position: relative; }
+    .cta-h2 { font-family: var(--fdisp); font-weight: 800; font-size: clamp(32px,6vw,60px); letter-spacing: -.04em; color: #000; line-height: .95; margin-bottom: 14px; }
+    .cta-sub { color: rgba(0,0,0,.55); font-size: 14px; line-height: 1.75; max-width: 480px; margin: 0 auto 28px; }
+    .btn-dark {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #000; color: var(--acc); border: none; cursor: pointer;
+      padding: 14px 28px; border-radius: var(--r); font-size: 14px; font-weight: 500;
+      letter-spacing: .04em; transition: opacity .2s, transform .15s;
+      box-shadow: 3px 3px 0 rgba(0,0,0,.3);
+    }
+    .btn-dark:hover { opacity: .9; transform: translate(-1px,-2px); }
+    .cta-disclaimer { font-size: 11px; color: rgba(0,0,0,.4); margin-top: 14px; }
+
+    /* ─── FOOTER ─── */
+    #footer { background: var(--s1); border-top: 1px solid var(--b1); padding: 56px 24px 32px; }
+    .footer-top { display: grid; grid-template-columns: 2fr repeat(3,1fr); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+    .footer-brand {}
+    .footer-logo { font-family: var(--fdisp); font-weight: 800; font-size: 20px; letter-spacing: -.04em; margin-bottom: 10px; }
+    .footer-logo span { color: var(--acc); }
+    .footer-desc { font-size: 12px; color: var(--m1); line-height: 1.8; max-width: 260px; }
+    .footer-col h5 { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--m2); margin-bottom: 14px; }
+    .footer-col a { display: block; font-size: 13px; color: var(--m1); margin-bottom: 10px; transition: color .2s; cursor: pointer; }
+    .footer-col a:hover { color: var(--txt); }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--b1); display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 11px; color: var(--m2); line-height: 1.75; max-width: 680px; }
+    .footer-links-inline { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links-inline a { font-size: 11px; color: var(--m2); cursor: pointer; transition: color .2s; }
+    .footer-links-inline a:hover { color: var(--m1); }
+
+    /* ─── MODAL ─── */
+    #modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.85);
+      z-index: 300; display: none; align-items: center; justify-content: center;
+      padding: 20px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    #modal-overlay.open { display: flex; }
+    #modal-box {
+      background: var(--s1); border: 1px solid var(--b2); border-radius: 4px;
+      padding: 32px; max-width: 500px; width: 100%;
+      box-shadow: 0 0 0 1px rgba(190,255,0,.07), 0 32px 80px rgba(0,0,0,.6);
+      animation: fadeUp .3s ease both; position: relative;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      background: none; border: none; color: var(--m1);
+      font-size: 20px; cursor: pointer; line-height: 1; padding: 4px;
+      transition: color .2s;
+    }
+    .modal-close:hover { color: var(--txt); }
+    .modal-title { font-family: var(--fdisp); font-weight: 800; font-size: 20px; letter-spacing: -.03em; margin-bottom: 8px; }
+    .modal-sub { font-size: 13px; color: var(--m1); line-height: 1.8; margin-bottom: 24px; }
+    .modal-field { margin-bottom: 12px; }
+    .modal-label { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--m1); margin-bottom: 6px; }
+    .modal-input, .modal-textarea, .modal-select {
+      width: 100%; background: var(--bg); border: 1px solid var(--b2); color: var(--txt);
+      padding: 10px 14px; font-size: 13px; border-radius: 2px; outline: none;
+      transition: border-color .2s;
+    }
+    .modal-input:focus, .modal-textarea:focus, .modal-select:focus { border-color: var(--acc); }
+    .modal-input::placeholder, .modal-textarea::placeholder { color: var(--m2); }
+    .modal-textarea { resize: vertical; min-height: 80px; }
+    .modal-select { appearance: none; cursor: pointer; }
+    .btn-modal {
+      width: 100%; background: var(--acc); color: #000; border: none; cursor: pointer;
+      padding: 12px; font-size: 13px; font-weight: 600; letter-spacing: .05em;
+      border-radius: 2px; margin-top: 4px; transition: opacity .2s;
+    }
+    .btn-modal:hover { opacity: .88; }
+    .modal-disclaimer { font-size: 11px; color: var(--m2); text-align: center; margin-top: 10px; }
+    .modal-success-icon { font-size: 48px; margin-bottom: 16px; line-height: 1; }
+
+    /* ─── SCROLL-TO-TOP ─── */
+    #stt {
+      position: fixed; bottom: 28px; right: 28px; z-index: 100;
+      width: 40px; height: 40px; background: var(--s2); border: 1px solid var(--b2);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px; opacity: 0; transition: opacity .3s, border-color .2s;
+      pointer-events: none;
+    }
+    #stt.visible { opacity: 1; pointer-events: all; }
+    #stt:hover { border-color: var(--acc); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .listings-grid { grid-template-columns: repeat(2,1fr); }
+      .steps-grid { grid-template-columns: repeat(2,1fr); }
+      .step:nth-child(2) { border-right: none; }
+      .step { border-bottom: 1px solid var(--b1); }
+      .step:nth-child(3), .step:nth-child(4) { border-bottom: none; }
+      .step:nth-child(3) { border-right: 1px solid var(--b1); }
+      .testi-grid { grid-template-columns: repeat(2,1fr); }
+      .blog-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .calc-grid { grid-template-columns: 1fr; gap: 40px; }
+      .calc-form { max-width: 100%; }
+      .proof-grid { grid-template-columns: repeat(2,1fr); row-gap: 24px; }
+      .proof-item:nth-child(2) { border-right: none; }
+      .proof-item:nth-child(3) { border-right: 1px solid var(--b1); }
+      .proof-item:nth-child(3), .proof-item:nth-child(4) { padding-top: 24px; border-top: 1px solid var(--b1); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-live { display: none; }
+      #hamburger { display: flex; }
+      .listings-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; width: 100%; }
+      .hero-stat { border-right: none; border-bottom: 1px solid var(--b2); padding: 12px 16px; }
+      .hero-stat:last-child { border-bottom: none; }
+      .section { padding: 64px 16px; }
+      .section-sm { padding: 48px 16px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step { border-right: none !important; border-bottom: 1px solid var(--b1) !important; }
+      .step:last-child { border-bottom: none !important; }
+      .proof-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-ctas { flex-direction: column; }
+      .btn-primary, .btn-outline { text-align: center; justify-content: center; }
+      .trust-logos { gap: 14px; }
+      .footer-bottom { flex-direction: column; }
+      #stt { bottom: 16px; right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ BREAKING BANNER ════════════════════════════════════════ -->
+<div id="breaking" role="marquee" aria-live="polite">
+  <span class="tag">⚡ Breaking</span>
+  <span id="breaking-txt"></span>
+</div>
+
+<!-- ═══ NAV ════════════════════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-left">
+    <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})" role="link" tabindex="0" aria-label="flippa.lol home">
+      flippa<span class="nav-logo-lol">.lol</span>
+    </div>
+    <div class="nav-live" aria-live="polite">
+      <span class="dot"></span>
+      <span id="live-num">847</span>&nbsp;browsing now
+    </div>
+  </div>
+  <div class="nav-links" role="menubar">
+    <a href="#listings" role="menuitem">Browse</a>
+    <a href="#calculator" role="menuitem">Valuate</a>
+    <a href="#how" role="menuitem">How It Works</a>
+    <a href="#testimonials" role="menuitem">Reviews</a>
+    <a href="#faq" role="menuitem">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-nav" onclick="openModal('list')" aria-haspopup="dialog">List a Website</button>
+    <button id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE MENU ════════════════════════════════════════════ -->
+<div id="mobile-menu" role="menu" aria-label="Mobile navigation">
+  <a href="#listings" onclick="closeMenu()" role="menuitem">Browse Listings</a>
+  <a href="#calculator" onclick="closeMenu()" role="menuitem">Valuate My Site</a>
+  <a href="#how" onclick="closeMenu()" role="menuitem">How It Works</a>
+  <a href="#testimonials" onclick="closeMenu()" role="menuitem">Reviews</a>
+  <a href="#faq" onclick="closeMenu()" role="menuitem">FAQ</a>
+  <button class="btn-nav" onclick="openModal('list');closeMenu()">List a Website</button>
+</div>
+
+<!-- ═══ HERO ════════════════════════════════════════════════════ -->
+<section id="hero" aria-labelledby="hero-heading">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-scan" aria-hidden="true"></div>
+  <div class="hero-inner" style="animation:fadeUp .7s ease both">
+    <div class="hero-eyebrow">
+      <span class="live-dot" aria-hidden="true"></span>
+      The World's Most Honest Website Marketplace
+    </div>
+    <h1 class="hero-h1" id="hero-heading" data-text="The World's Most">
+      The World's Most
+      <span class="hero-h1-italic">Honest Website</span>
+      Marketplace.
+    </h1>
+    <p class="hero-tagline">
+      <em>"Just needs the right owner."</em>&nbsp;™
+      <br>flippa.lol connects <strong>motivated sellers</strong> with <strong>chronically optimistic buyers</strong>
+      in the world's most efficient marketplace for websites that <em>technically work</em> if you don't click on anything.
+    </p>
+    <div class="hero-ctas">
+      <a href="#listings" class="btn-primary">Browse Listings →</a>
+      <a href="#calculator" class="btn-outline">Calculate Your Value</a>
+    </div>
+    <div class="hero-stats" role="list">
+      <div class="hero-stat" role="listitem">
+        <div class="hero-stat-num"><span id="hero-count">47,293</span></div>
+        <div class="hero-stat-lbl">Sites Listed</div>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <div class="hero-stat-num">$<span class="acc">0</span>.00</div>
+        <div class="hero-stat-lbl">Avg. Monthly Revenue</div>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <div class="hero-stat-num"><span class="acc">∞</span>%</div>
+        <div class="hero-stat-lbl">Growth Potential (alleged)</div>
+      </div>
+      <div class="hero-stat" role="listitem">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-lbl">Verified Real Buyers (2024)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TICKER ════════════════════════════════════════════════ -->
+<div id="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<!-- ═══ TRUST BAR ════════════════════════════════════════════ -->
+<div id="trust" aria-label="As featured in">
+  <div class="trust-inner">
+    <span class="trust-label">As Featured In</span>
+    <span class="trust-divider" aria-hidden="true"></span>
+    <div class="trust-logos">
+      <span class="trust-logo">TechCrunch Parody</span>
+      <span class="trust-logo">Forbes Laughs</span>
+      <span class="trust-logo">ProductHunt Reject</span>
+      <span class="trust-logo">Hacker News (flagged)</span>
+      <span class="trust-logo">r/entrepreneurfail</span>
+      <span class="trust-logo">My Mom's Newsletter</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LISTINGS ════════════════════════════════════════════ -->
+<section id="listings" class="section" aria-labelledby="listings-heading">
+  <div class="wrap">
+    <div class="listings-header">
+      <div>
+        <div class="eyebrow">Hot Listings</div>
+        <h2 class="big-title" id="listings-heading">Featured <em>Opportunities</em></h2>
+        <p class="sub-copy">Each one is "just needs the right owner." They said that about the last owner too. And the one before that.</p>
+      </div>
+      <div class="listings-filters" role="group" aria-label="Filter listings">
+        <button class="filter-tag active" data-filter="all" onclick="filterListings(this,'all')">All</button>
+        <button class="filter-tag" data-filter="content" onclick="filterListings(this,'content')">Content</button>
+        <button class="filter-tag" data-filter="saas" onclick="filterListings(this,'saas')">SaaS</button>
+        <button class="filter-tag" data-filter="crypto" onclick="filterListings(this,'crypto')">Crypto</button>
+        <button class="filter-tag" data-filter="niche" onclick="filterListings(this,'niche')">Niche</button>
+      </div>
+    </div>
+    <div class="listings-grid" id="listings-grid" role="list"></div>
+  </div>
+</section>
+
+<!-- ═══ CALCULATOR ════════════════════════════════════════════ -->
+<section id="calculator" class="section" aria-labelledby="calc-heading">
+  <div class="calc-grid wrap">
+    <div class="calc-form">
+      <div class="eyebrow">Free Tool</div>
+      <h2 class="big-title" id="calc-heading">Instant Valuation <em>Calculator</em></h2>
+      <p class="calc-note">
+        Enter your website's monthly revenue and we will tell you exactly what some optimistic stranger on the internet would pay for it.
+        This tool uses the same methodology as the entire industry. That is not a compliment.
+      </p>
+      <div class="field">
+        <label class="field-label" for="calc-rev">Monthly Revenue (USD)</label>
+        <input class="calc-input" type="number" id="calc-rev" min="0" placeholder="e.g. 25" aria-describedby="calc-rev-hint">
+        <small id="calc-rev-hint" style="font-size:10px;color:var(--m2);display:block;margin-top:5px">Enter 0 if you are in the "strategic phase." We understand.</small>
+      </div>
+      <div class="field">
+        <label class="field-label" for="calc-cat">Website Category</label>
+        <select class="calc-select" id="calc-cat" aria-label="Select category">
+          <option value="content">Content / Blog (Standard)</option>
+          <option value="saas">SaaS (add buzzwords to taste)</option>
+          <option value="ecomm">eCommerce / Dropshipping</option>
+          <option value="crypto">Crypto / Web3 🚀</option>
+          <option value="newsletter">Newsletter (subscribers unverified)</option>
+          <option value="ai">AI-Powered Anything</option>
+          <option value="abandoned">Abandoned WordPress Blog</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="calc-age">Years Active</label>
+        <select class="calc-select" id="calc-age" aria-label="Select years active">
+          <option value="0">Under 1 year ("early stage")</option>
+          <option value="1">1–2 years ("gaining traction")</option>
+          <option value="3">3–5 years ("established")</option>
+          <option value="5">5+ years ("evergreen asset")</option>
+        </select>
+      </div>
+      <button class="btn-calc" onclick="calculateVal()" aria-label="Calculate website valuation">
+        ✨ Calculate My Website's Worth
+      </button>
+    </div>
+    <div class="calc-result-wrap">
+      <div class="calc-result-box" id="result-box" role="region" aria-live="polite" aria-label="Valuation result">
+        <p class="result-placeholder">Enter your revenue and category above to discover exactly how much someone who has not done their due diligence would pay for your website.<br><br>Spoiler: it is a lot.</p>
+      </div>
+      <div id="confetti-box" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ════════════════════════════════════════ -->
+<section id="how" class="section" aria-labelledby="how-heading">
+  <div class="wrap">
+    <div class="eyebrow">The Process</div>
+    <h2 class="big-title" id="how-heading">How It <em>Works</em></h2>
+    <p class="sub-copy">Four simple steps to regret. Our most successful users complete all four, then immediately begin again. We admire the commitment.</p>
+    <div class="steps-grid reveal" id="steps-grid" role="list"></div>
+  </div>
+</section>
+
+<!-- ═══ PROOF STRIP ════════════════════════════════════════ -->
+<div id="proof-strip" aria-label="Platform statistics">
+  <div class="proof-grid">
+    <div class="proof-item">
+      <div class="proof-num">47<span class="acc">K</span>+</div>
+      <div class="proof-label">Sites Listed</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">$0<span class="acc">.00</span></div>
+      <div class="proof-label">Avg. Verified Revenue</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">40<span class="acc">×</span></div>
+      <div class="proof-label">Standard Multiple Applied</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num"><span class="acc">∞</span></div>
+      <div class="proof-label">Growth Potential (alleged)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TESTIMONIALS ════════════════════════════════════════ -->
+<section id="testimonials" class="section" aria-labelledby="testi-heading">
+  <div class="wrap">
+    <div class="eyebrow">Social Proof</div>
+    <h2 class="big-title" id="testi-heading">What <em>Buyers & Sellers</em> Say</h2>
+    <p class="sub-copy">Real quotes from real people. Results not typical. Results not real either, but you get the idea.</p>
+    <div class="testi-grid reveal" id="testi-grid" role="list"></div>
+  </div>
+</section>
+
+<!-- ═══ BLOG ═══════════════════════════════════════════════ -->
+<section id="blog" class="section section-sm" aria-labelledby="blog-heading">
+  <div class="wrap">
+    <div class="eyebrow">From The Blog</div>
+    <h2 class="big-title" id="blog-heading">Insights From the <em>Community</em></h2>
+    <p class="sub-copy">Expert advice on listing, pricing, and thoroughly not doing due diligence.</p>
+    <div class="blog-grid reveal" id="blog-grid" role="list"></div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ════════════════════════════════════════════════ -->
+<section id="faq" class="section" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="big-title" id="faq-heading">Frequently <em>Asked Questions</em></h2>
+    <div class="faq-wrap" id="faq-container"></div>
+  </div>
+</section>
+
+<!-- ═══ CTA ════════════════════════════════════════════════ -->
+<section id="cta" aria-labelledby="cta-heading">
+  <div class="cta-inner">
+    <h2 class="cta-h2" id="cta-heading">Your Website Is<br>Someone Else's<br>Dream.</h2>
+    <p class="cta-sub">List it today. We will connect you with a buyer who has absolutely not done their due diligence. This is a feature, not a bug. We are very proud of it.</p>
+    <button class="btn-dark" onclick="openModal('list')">List for Free (Nothing Will Actually Happen)</button>
+    <p class="cta-disclaimer">No credit card required. No websites were harmed. Everything is fine.</p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer id="footer" aria-label="Site footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">flippa<span>.lol</span></div>
+      <p class="footer-desc">The world's most honest website marketplace. Connecting motivated sellers with chronically optimistic buyers since forever. Not affiliated with Flippa.com.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Marketplace</h5>
+      <a href="#listings" onclick="event.preventDefault();document.getElementById('listings').scrollIntoView({behavior:'smooth'})">Browse Listings</a>
+      <a href="#calculator" onclick="event.preventDefault();document.getElementById('calculator').scrollIntoView({behavior:'smooth'})">Valuation Tool</a>
+      <a onclick="openModal('list')">List a Website</a>
+      <a href="#how" onclick="event.preventDefault();document.getElementById('how').scrollIntoView({behavior:'smooth'})">How It Works</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a onclick="openModal('about')">About</a>
+      <a href="#faq" onclick="event.preventDefault();document.getElementById('faq').scrollIntoView({behavior:'smooth'})">FAQ</a>
+      <a onclick="openModal('press')">Press</a>
+      <a onclick="openModal('blog-about')">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <a onclick="openModal('parody')">Parody Disclaimer</a>
+      <a onclick="openModal('terms')">Terms (Joke)</a>
+      <a onclick="openModal('privacy')">Privacy (Also Joke)</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">
+      <strong>flippa.lol is a parody website.</strong> It is not affiliated with, endorsed by, or connected to Flippa.com in any way.
+      All listings, testimonials, statistics, prices, and revenue figures are entirely fictional and created for satirical purposes.
+      No websites were sold, bought, or harmed. The $420,000 avocado toast database is not real. Probably. © 2025 flippa.lol
+    </p>
+    <div class="footer-links-inline">
+      <a onclick="openModal('parody')">Disclaimer</a>
+      <a onclick="openModal('terms')">Terms</a>
+      <a onclick="openModal('privacy')">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ SCROLL TO TOP ════════════════════════════════════ -->
+<button id="stt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top" title="Back to top">↑</button>
+
+<!-- ═══ MODAL ════════════════════════════════════════════ -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-el" onclick="overlayClick(event)">
+  <div id="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close dialog">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   DATA
+════════════════════════════════════════════════════════════ */
+const BREAKING_MSGS = [
+  "DEVELOPING: Man lists domain registered yesterday as 'established brand with 11 years of SEO history' — asking $4.5M",
+  "JUST IN: Seller describes broken PHP contact form as 'intentional friction design to filter low-quality leads' — buyer accepts explanation",
+  "BREAKING: Blog with 3 posts and a 404 homepage sold for $45,000 — buyer cites 'strong content foundation and clear growth trajectory'",
+  "ALERT: Crypto newsletter achieves 50% signal accuracy — seller describes this as 'market-beating performance' — it is a coin flip",
+  "FLASH: 'Passive income' website sold for $89,000 — requires 14 hours of daily maintenance — seller forgot to include this detail",
+  "UPDATE: Buyer spends 4 seconds on due diligence — closes deal — analyst calls this 'above industry average' — analyst is the seller",
+  "CONFIRMED: Site earning $1.90/month successfully sold for $75 using '40× annual revenue multiple' — buyer very excited about trajectory",
+];
+
+const TICKER_ITEMS = [
+  {name:"CryptoMoonSignals.biz", price:"$3.3M", pct:"+∞%", dir:"up", note:"pre-revenue, paradigm shift"},
+  {name:"AvocadoToastDB.com", price:"$420K", pct:"+6,900%", dir:"up", note:"evergreen content play"},
+  {name:"AIStartupNameGen.ai", price:"$2.1M", pct:"N/A", dir:"up", note:"vibes-based valuation"},
+  {name:"GuitarTabsDads.net", price:"$89.5K", pct:"+40×rev", dir:"up", note:"niche dominance"},
+  {name:"WeeklyNewsletter.biz", price:"$450K", pct:"+∞%", dir:"up", note:"17 subscribers, engaged"},
+  {name:"BlockchainRecipes.io", price:"$5M", pct:"🚀🚀🚀", dir:"up", note:"disrupting food space"},
+  {name:"NFTFlipperPro.eth", price:"$8.8M", pct:"+web3", dir:"up", note:"first mover advantage"},
+  {name:"MyCousinsBlog.com", price:"$750K", pct:"-20%", dir:"down", note:"price reduced, motivated"},
+  {name:"DropshipKing.store", price:"$1.2M", pct:"+passive", dir:"up", note:"turnkey, no work required"},
+  {name:"AskJeevesClone.com", price:"$75K", pct:"+nostalgia", dir:"up", note:"retro economy play"},
+];
+
+const LISTINGS = [
+  {
+    id:1, emoji:"🥑", name:"AvocadoToastDatabase.com",
+    tagline:"4,700 avocado toast variations. The internet genuinely needed this.",
+    desc:"Est. 2019. Last updated: 2019. Domain authority: 1. Bounce rate: 99.4%. <em>The remaining 0.6% stayed by accident, which the seller has chosen to interpret as loyalty.</em> Traffic trend: impressive, if you're reading the chart upside-down.",
+    tags:["Content","Food","WordPress","Millennial","Evergreen"],
+    category:"content",
+    price:"$420,000", revenue:"$12/mo", revenueNote:"one accidental AdSense click per month",
+    multiple:"35,000×", badge:{text:"🔥 HOT", bg:"#FF3B3B", color:"#fff"},
+    featured:true, hrs:47, mins:23
+  },
+  {
+    id:2, emoji:"🤖", name:"AIStartupNameGenerator.ai",
+    tagline:"Generates 'Nexify,' 'Vaultly,' and 'Zyncr.' Responsibly.",
+    desc:"Powered by GPT-2, the dependable one. 9 monthly visitors, all return visitors. Seller notes: <em>the AI space is hot.</em> Seller is correct about exactly one thing in this listing, and that is it.",
+    tags:["AI/ML","SaaS","Pre-Revenue","B2B","Disruption"],
+    category:"saas",
+    price:"$2,100,000", revenue:"$0/mo", revenueNote:"pre-revenue, strategic phase",
+    multiple:"∞×", badge:{text:"⚡ NEW", bg:"#BEFF00", color:"#000"},
+    featured:false, hrs:12, mins:5
+  },
+  {
+    id:3, emoji:"🎸", name:"GuitarTabsForDads.net",
+    tagline:"Every single tab is Wonderwall. The community is 'deeply engaged.'",
+    desc:"11 years of history. SSL certificate expires 'soon.' Seller describes the audience as <em>fiercely loyal and highly engaged.</em> Audience is seller and his brother-in-law, who has not visited the site in four years.",
+    tags:["Music","Niche","Community","SSL Expiring","Legacy"],
+    category:"niche",
+    price:"$89,500", revenue:"$4/mo", revenueNote:"broken PayPal button, catches 1–2 clicks/year",
+    multiple:"22,375×", badge:null,
+    featured:false, hrs:6, mins:44
+  },
+  {
+    id:4, emoji:"📈", name:"MyCousinsBlog.com",
+    tagline:"14 posts. 100% organic traffic. Strong content foundation.",
+    desc:"Posts cover passive income, hustle mindset, and 'just launching vs waiting for perfect.' Traffic is <em>100% organic</em> (99% is seller refreshing from 4 devices). Analytics are provided in a Google Sheet. It has 4 cells. Seller calls it a 'proprietary dashboard.'",
+    tags:["Blog","Personal Finance","Hustle Culture","Turnkey","Foundation"],
+    category:"content",
+    price:"$750,000", revenue:"Pre-Revenue", revenueNote:"strategic phase",
+    multiple:"∞×", badge:{text:"⭐ Staff Pick", bg:"#5B4FE8", color:"#fff"},
+    featured:true, hrs:3, mins:12
+  },
+  {
+    id:5, emoji:"🪙", name:"CryptoMoonSignals.biz",
+    tagline:"Daily signals. 50% accuracy. Seller calls this market-beating.",
+    desc:"Telegram community: 340 bots, 12 humans. Signal accuracy: 50%. For reference, a coin flip is also 50%. Seller is <em>stepping back to pursue other ventures.</em> Other ventures: same thing, different domain, registered last Tuesday.",
+    tags:["Crypto","Signals","Web3","Telegram","Community"],
+    category:"crypto",
+    price:"$3,300,000", revenue:"$200/mo", revenueNote:"varies wildly, direction: mostly down",
+    multiple:"16,500×", badge:{text:"🔨 Auction", bg:"#F97316", color:"#fff"},
+    featured:false, hrs:1, mins:58
+  },
+  {
+    id:6, emoji:"🦆", name:"RubberDuckReviews.org",
+    tagline:"502 reviews. Dominant SEO for 'best rubber duck 2017.'",
+    desc:"Monetized via Amazon Associates. Last verified commission: <em>$0.07.</em> Monthly earnings breakdown: $0.07 Amazon, $6.93 is the seller purchasing their own recommended ducks for personal use. Seller: 'the long tail is very, very real.'",
+    tags:["Reviews","Amazon Associates","Niche","Peak Content","Monetized"],
+    category:"niche",
+    price:"$18,000", revenue:"$7/mo", revenueNote:"$0.07 Amazon, rest is seller's duck purchases",
+    multiple:"2,571×", badge:null,
+    featured:false, hrs:89, mins:0
+  },
+];
+
+const STEPS = [
+  {num:"01", icon:"📋", title:"List Your Site", desc:"Describe your website using its best 3 days of data. Mention 'strong foundation' and 'established brand.' Upload a screenshot from 2021. Set the asking price using gut feeling and favorable star alignment."},
+  {num:"02", icon:"👀", title:"Attract Buyers", desc:"Watch 300 people view your listing. Answer exactly 0 questions with useful information. Receive 17 lowball offers. Inform them all that the price is 'firm.' Wait 6 months. Lower price by 5%. Repeat."},
+  {num:"03", icon:"🔍", title:"Due Diligence", desc:"Buyer requests 3 years of verified revenue data. You have a Google Sheet with 4 cells and one formula that's off by a factor of 1,000. Describe this as a 'proprietary financial intelligence system.' It works every time."},
+  {num:"04", icon:"🤝", title:"Close the Deal", desc:"Transfer the domain. Forget to include the email list. Ghost the buyer's first 4 follow-up messages. Send a friendly check-in on week 6. List a new site immediately. This is called portfolio management."},
+];
+
+const TESTIMONIALS = [
+  {
+    quote:"I purchased a 'passive income blog' for $45,000. It had 3 posts, a broken contact form, and had not been updated since the Obama administration. The seller said the broken form was 'intentional friction design to filter low-quality leads.' I use this explanation for all my broken things now.",
+    name:"Chad Entrepreneurson", handle:"@dropshipking99", role:"Verified Buyer · 4×", detail:"Purchased ViralMindsetBlog.com · $45,000",
+    avatar:"🧔", stars:5
+  },
+  {
+    quote:"Sold my website for 40 times annual revenue. Annual revenue was $1.90. The buyer was genuinely very excited about the 'growth trajectory' and the 'untapped monetization runway.' I used the proceeds to buy a large coffee. It was the best large coffee of my entire life.",
+    name:"Brittney Valuation", handle:"@b2bsaasqueen", role:"Verified Seller · 7×", detail:"Sold ContentStack2019.com · $76",
+    avatar:"👩‍💼", stars:5
+  },
+  {
+    quote:"The listing advertised 10,000 monthly visitors. After closing I discovered that 9,987 of them were the seller checking their own analytics from different browsers and incognito tabs. They called this 'strong organic retention metrics.' They were not technically incorrect.",
+    name:"Derek Duediligence", handle:"@5xROI_bro", role:"Verified Buyer · 2×", detail:"Purchased TechTipsHub.net · $32,000",
+    avatar:"🧑‍💻", stars:4
+  },
+  {
+    quote:"I listed a Squarespace website I built in 2019 and then completely abandoned. I described it as 'a minimal, content-ready, turnkey SaaS infrastructure with proprietary CMS architecture and a battle-tested design system.' It sold for $120,000. I cannot stress enough that this is a completely true story.",
+    name:"Kyle Narrative", handle:"@kylebuilds", role:"Verified Seller · 11×", detail:"Sold SquarespacePersonalSite.com · $120,000",
+    avatar:"😎", stars:5
+  },
+  {
+    quote:"I have purchased 14 websites on this platform. None of them function correctly. Not one. My therapist says this pattern represents 'techno-acquisitive displacement behavior.' She has a blog. I have offered her $60,000 for it. She is, somewhat troublingly, considering it.",
+    name:"Preston Acquisitions", handle:"@serialbuyer", role:"Power User · 14× Buyer", detail:"Most Recent: RubberDuckReviews.org · $18,000",
+    avatar:"🤠", stars:5
+  },
+  {
+    quote:"I described my website's 404 error page as a 'minimalist, conversion-optimized landing experience with strategic whitespace UX designed to reduce cognitive load and increase brand recall.' It sold in under 2 hours at full asking price. I have never been more professionally proud of anything in my career.",
+    name:"Samantha Leverage", handle:"@portfoliobuilder", role:"Verified Seller · 9×", detail:"Sold 404Minimalism.co · $28,500",
+    avatar:"🧝‍♀️", stars:5
+  },
+];
+
+const BLOG_POSTS = [
+  {
+    cat:"Listing Tips", date:"Feb 14, 2025", readTime:"4 min read",
+    emoji:"📝",
+    title:"37 Synonyms for 'This Website Hasn't Been Updated Since 2021'",
+    excerpt:"Seasoned marketplace veterans share the vocabulary that transforms 'completely abandoned' into 'content-ready with established SEO authority and a curated, focused publishing cadence.'"
+  },
+  {
+    cat:"Valuation", date:"Jan 28, 2025", readTime:"7 min read",
+    emoji:"🧘",
+    title:"The Philosophy of the 40× Revenue Multiple: A Spiritual Journey",
+    excerpt:"Why does a blog earning $25/month list for $12,000? We investigated. The answer is a 40× multiple applied to vibes. But also, this is basically how it works, which is the terrifying part."
+  },
+  {
+    cat:"Due Diligence", date:"Jan 12, 2025", readTime:"5 min read",
+    emoji:"🔍",
+    title:"4 Seconds of Due Diligence: A Field Guide for the Chronically Optimistic Buyer",
+    excerpt:"Our data shows the average flippa.lol buyer spends 4.2 seconds reviewing a listing before making an offer. This guide will help you get the absolute maximum value from those 4.2 seconds."
+  },
+];
+
+const FAQS = [
+  {q:"Is flippa.lol affiliated with Flippa.com?",
+   a:"No. Flippa.com is a legitimate marketplace for buying and selling online businesses. flippa.lol is a parody website that makes fun of website marketplace culture. If you want to actually buy or sell a website, please visit flippa.com. They have real buyers. We have three."},
+  {q:"Are any of the listings, prices, or revenue figures real?",
+   a:"Nothing on this site is real. Every listing, testimonial, statistic, revenue figure, and valuation is entirely fictional, created for satirical purposes. AvocadoToastDatabase.com is not actually for sale for $420,000. Probably. We have not checked recently."},
+  {q:"What is a '40× revenue multiple' and why is it the default for everything?",
+   a:"In website marketplaces, a 'multiple' is applied to revenue to calculate a business valuation. For content sites, 40× monthly revenue (or approximately 3.3× annual revenue) is common. So a site making $25/month is 'worth' $12,000. The economy is fine. Everything is normal. No further questions."},
+  {q:"How does the Valuation Calculator work?",
+   a:"It takes your monthly revenue, multiplies it by 12 to get annual revenue, then applies an industry-standard multiple based on category (40× for content, up to 100× for crypto). Then it shows you a very large number with confetti. The result is not financial advice. It is, however, roughly how this actually works, which is the entire joke."},
+  {q:"Why does every seller say they're 'pursuing other ventures'?",
+   a:"'Pursuing other ventures' is the universal translation of 'this website stopped growing in 2022 and I have completely and totally given up on it.' It is elegant, non-committal, and implies the seller is simply too successful and busy to maintain this one specific income stream. It converts extremely well."},
+  {q:"What does 'just needs the right owner' actually mean?",
+   a:"It means the site requires a specific and undefined quantity of work, vision, expertise, and traffic — all of which the seller has personally failed to provide — but which you, the right owner, presumably possess. It is a compliment. It is also a warning. It is both of these things simultaneously."},
+  {q:"Is this mean to people who work in the website flipping industry?",
+   a:"Not at all. Website flipping is a legitimate skill practiced by genuine, talented entrepreneurs. This site satirizes the marketing culture and the language around it — the vibes-based valuations, the creative traffic reporting, the immortal optimism of listings. Anyone who has navigated this market would likely recognize every single joke. That's the point."},
+];
+
+const MULTIPLIERS = {content:40, saas:60, ecomm:35, crypto:100, newsletter:30, ai:80, abandoned:25};
+const MULT_NAMES = {
+  content:"Standard 40× Content Multiple",
+  saas:"Premium 60× SaaS Multiple (buzzwords included)",
+  ecomm:"Reasonable-ish 35× eCommerce Multiple",
+  crypto:"Astronomical 100× Crypto Multiple 🚀",
+  newsletter:"Optimistic 30× Newsletter Multiple",
+  ai:"Ludicrous 80× AI Multiple (market is 🔥)",
+  abandoned:"Charitable 25× Abandoned Blog Multiple"
+};
+const MULT_NOTES = {
+  content:"Content multiples increase if you describe your publishing cadence as 'curated and intentional' rather than 'I posted twice and stopped.'",
+  saas:"SaaS multiples can go higher if you add 'AI-powered' or 'blockchain-enabled' anywhere in the description.",
+  ecomm:"eCommerce valuations assume the supplier relationship survives the transfer. It usually does not.",
+  crypto:"The crypto multiple assumes the market goes up. Historical note: it does not always go up.",
+  newsletter:"Newsletter multiples are based on subscriber count. Whether subscribers are real is left as an exercise for the buyer.",
+  ai:"The AI market is valued at a very large number that is not entirely based on current revenues. This valuation reflects that energy.",
+  abandoned:"We are being generous here. The industry would say 15×. We believe in you."
+};
+
+/* ════════════════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  renderBreaking();
+  renderTicker();
+  renderListings(LISTINGS);
+  renderSteps();
+  renderTestimonials();
+  renderBlog();
+  renderFaq();
+  startTimers();
+  startLiveCounter();
+  setupScrollReveal();
+  setupNavScrollSpy();
+  setupScrollToTop();
+});
+
+/* ════════════════════════════════════════════════════════════
+   BREAKING NEWS
+════════════════════════════════════════════════════════════ */
+let bIdx = 0;
+function renderBreaking() {
+  const el = document.getElementById('breaking-txt');
+  el.textContent = BREAKING_MSGS[0];
+  setInterval(() => {
+    el.style.opacity = '0';
+    setTimeout(() => {
+      bIdx = (bIdx + 1) % BREAKING_MSGS.length;
+      el.textContent = BREAKING_MSGS[bIdx];
+      el.style.transition = 'opacity .4s';
+      el.style.opacity = '1';
+    }, 400);
+  }, 6000);
+}
+
+/* ════════════════════════════════════════════════════════════
+   TICKER
+════════════════════════════════════════════════════════════ */
+function renderTicker() {
+  const track = document.getElementById('ticker-track');
+  const doubled = [...TICKER_ITEMS, ...TICKER_ITEMS];
+  track.innerHTML = doubled.map(t => `
+    <span class="ticker-item">
+      <span class="ti-name">${t.name}</span>
+      <span class="ti-price">${t.price}</span>
+      <span class="ti-pct ${t.dir}">${t.pct}</span>
+      <span class="ti-note">"${t.note}"</span>
+      <span class="ti-sep" aria-hidden="true"> · </span>
+    </span>
+  `).join('');
+}
+
+/* ════════════════════════════════════════════════════════════
+   LISTINGS
+════════════════════════════════════════════════════════════ */
+const timers = {};
+
+function renderListings(data) {
+  const grid = document.getElementById('listings-grid');
+  grid.innerHTML = '';
+  data.forEach(l => {
+    if (!timers[l.id]) {
+      timers[l.id] = l.hrs * 3600 + l.mins * 60;
+    }
+    const card = document.createElement('article');
+    card.className = `listing-card${l.featured ? ' featured' : ''}`;
+    card.setAttribute('role', 'listitem');
+    card.setAttribute('data-category', l.category);
+    card.setAttribute('aria-label', `Listing: ${l.name}`);
+    card.innerHTML = `
+      ${l.badge ? `<div class="card-badge" style="background:${l.badge.bg};color:${l.badge.color}" role="status">${l.badge.text}</div>` : ''}
+      <div class="card-top">
+        <div class="card-emoji" role="img" aria-label="${l.name}">${l.emoji}</div>
+        <div class="card-timer" aria-live="off">
+          <div style="color:var(--m2);font-size:9px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px">Ends in</div>
+          <div class="card-timer-val" id="timer-${l.id}">${fmtTime(timers[l.id])}</div>
+        </div>
+      </div>
+      <div class="card-name">${l.name}</div>
+      <div class="card-tagline">${l.tagline}</div>
+      <div class="card-desc">${l.desc}</div>
+      <div class="card-tags" role="list">${l.tags.map(t => `<span class="card-tag" role="listitem">${t}</span>`).join('')}</div>
+      <div class="card-foot">
+        <div>
+          <div class="card-price">${l.price}</div>
+          <div class="card-revenue">${l.revenue} <span style="color:var(--m2)">${l.revenueNote}</span></div>
+          <div class="card-multiple">${l.multiple} revenue multiple</div>
+        </div>
+        <button class="btn-buy" onclick="openModal('buy','${l.name}','${l.price}')" aria-label="Make offer on ${l.name}">
+          ${l.badge && l.badge.text.includes('Auction') ? 'Bid Now' : 'Buy Now'}
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterListings(btn, filter) {
+  document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const data = filter === 'all' ? LISTINGS : LISTINGS.filter(l => l.category === filter);
+  renderListings(data);
+  if (data.length === 0) {
+    document.getElementById('listings-grid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--m1);font-size:14px">No listings found. They're all in the other category, which is also all of them.</div>`;
+  }
+}
+
+function fmtTime(s) {
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sc = s % 60;
+  return `${pad(h)}:${pad(m)}:${pad(sc)}`;
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+
+function startTimers() {
+  setInterval(() => {
+    LISTINGS.forEach(l => {
+      if (timers[l.id] > 0) {
+        timers[l.id]--;
+        const el = document.getElementById(`timer-${l.id}`);
+        if (el) el.textContent = fmtTime(timers[l.id]);
+      }
+    });
+  }, 1000);
+}
+
+/* ════════════════════════════════════════════════════════════
+   HOW IT WORKS
+════════════════════════════════════════════════════════════ */
+function renderSteps() {
+  document.getElementById('steps-grid').innerHTML = STEPS.map((s, i) => `
+    <div class="step" role="listitem">
+      <div class="step-num" aria-hidden="true">${s.num}</div>
+      <div class="step-icon" role="img" aria-label="Step ${s.num}">${s.icon}</div>
+      <div class="step-title">${s.title}</div>
+      <div class="step-desc">${s.desc}</div>
+      ${i < STEPS.length - 1 ? `<span class="step-connector" aria-hidden="true">→</span>` : ''}
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════════════════════════════════════════
+   TESTIMONIALS
+════════════════════════════════════════════════════════════ */
+function renderTestimonials() {
+  document.getElementById('testi-grid').innerHTML = TESTIMONIALS.map(t => `
+    <article class="testi-card" role="listitem">
+      <div class="testi-stars" aria-label="${t.stars} out of 5 stars">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div>
+      <blockquote class="testi-quote">"${t.quote}"</blockquote>
+      <div class="testi-detail">${t.detail}</div>
+      <div class="testi-author">
+        <div class="testi-avatar" role="img" aria-label="${t.name}">${t.avatar}</div>
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-handle">${t.handle} · ${t.role}</div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+/* ════════════════════════════════════════════════════════════
+   BLOG
+════════════════════════════════════════════════════════════ */
+function renderBlog() {
+  document.getElementById('blog-grid').innerHTML = BLOG_POSTS.map(p => `
+    <article class="blog-card" role="listitem" onclick="openModal('blog-post','${p.title}','${p.excerpt}')" tabindex="0" onkeypress="if(event.key==='Enter')openModal('blog-post','${p.title}','${p.excerpt}')">
+      <div class="blog-cat">${p.cat}</div>
+      <h3 class="blog-title">${p.title}</h3>
+      <p class="blog-excerpt">${p.excerpt}</p>
+      <div class="blog-meta">
+        <span class="blog-date">${p.date} · ${p.readTime}</span>
+        <span class="blog-read">Read →</span>
+      </div>
+    </article>
+  `).join('');
+}
+
+/* ════════════════════════════════════════════════════════════
+   FAQ
+════════════════════════════════════════════════════════════ */
+function renderFaq() {
+  document.getElementById('faq-container').innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <button class="faq-trigger" onclick="toggleFaq(${i})" aria-expanded="false" aria-controls="faq-body-${i}">
+        <span>${f.q}</span>
+        <span class="faq-icon" aria-hidden="true">+</span>
+      </button>
+      <div class="faq-body" id="faq-body-${i}" role="region">
+        <div class="faq-body-inner">
+          <p class="faq-answer">${f.a}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFaq(i) {
+  const item = document.getElementById(`faq-${i}`);
+  const trigger = item.querySelector('.faq-trigger');
+  const isOpen = item.classList.contains('open');
+  item.classList.toggle('open');
+  trigger.setAttribute('aria-expanded', String(!isOpen));
+}
+
+/* ════════════════════════════════════════════════════════════
+   VALUATION CALCULATOR
+════════════════════════════════════════════════════════════ */
+const CONF_COLORS = ['#BEFF00','#FF3B3B','#4F7EFF','#23D18B','#F97316','#FFD700','#EDE9E0'];
+
+function calculateVal() {
+  const rev = parseFloat(document.getElementById('calc-rev').value);
+  const cat = document.getElementById('calc-cat').value;
+  const age = parseInt(document.getElementById('calc-age').value) || 0;
+  const box = document.getElementById('result-box');
+
+  if (isNaN(rev) || rev < 0) {
+    box.className = 'calc-result-box';
+    box.innerHTML = `<p class="result-placeholder" style="color:var(--red)">Please enter a valid monthly revenue. If you have no revenue, enter 0. We support all stages of the entrepreneurial journey, including the very early ones.</p>`;
+    return;
+  }
+
+  const mult = MULTIPLIERS[cat];
+  const ageMult = 1 + age * 0.05;
+  const finalMult = mult * ageMult;
+  const annualRev = rev * 12;
+  const value = annualRev * finalMult;
+  const fmtVal = fmtDollars(value);
+
+  if (rev === 0) {
+    box.className = 'calc-result-box has-result';
+    box.innerHTML = `
+      <div class="result-congrats">💭 THEORETICAL VALUATION</div>
+      <div class="result-value">$∞</div>
+      <div class="result-subtitle">Unconstrained by Revenue</div>
+      <div class="result-breakdown">
+        <p>$0/mo × 12 × ${finalMult.toFixed(0)}× = technically infinite<br>
+        A site with $0 revenue is either worth nothing or everything, depending entirely on the quality of the pitch deck and the buyer's current emotional state.<br><br>
+        <strong>Recommendation:</strong> describe this as "pre-revenue with unlimited theoretical upside." Works better than "makes no money."</p>
+      </div>
+      <div class="result-warn">⚠️ Not financial advice. Also not a real number. But the description above is real advice.</div>
+    `;
+    return;
+  }
+
+  box.className = 'calc-result-box has-result';
+  box.innerHTML = `
+    <div class="result-congrats">🎊 CONGRATULATIONS</div>
+    <div class="result-value">${fmtVal}</div>
+    <div class="result-subtitle">Estimated Valuation</div>
+    <div class="result-breakdown">
+      <p>
+        Monthly: $${rev.toLocaleString()}/mo → Annual: $${annualRev.toLocaleString()}<br>
+        Multiple: ${finalMult.toFixed(1)}× (${MULT_NAMES[cat]})<br>
+        Age Bonus: +${(age * 5).toFixed(0)}% ("${getAgeLabel(age)}")<br>
+        <strong>Result: $${annualRev.toLocaleString()} × ${finalMult.toFixed(1)} = ${fmtVal}</strong><br><br>
+        ${MULT_NOTES[cat]}
+      </p>
+    </div>
+    <button class="result-share" onclick="shareResult('${fmtVal}')" aria-label="Copy shareable text">📋 Copy Shareable Result</button>
+    <div class="result-warn">⚠️ Not financial advice. The fact that this math is basically real is the joke.</div>
+  `;
+
+  spawnConfetti();
+}
+
+function getAgeLabel(age) {
+  const labels = {0:'early stage', 1:'gaining traction', 3:'established', 5:'evergreen asset'};
+  return labels[age] || 'established';
+}
+
+function spawnConfetti() {
+  const box = document.getElementById('confetti-box');
+  box.innerHTML = '';
+  for (let i = 0; i < 48; i++) {
+    const el = document.createElement('div');
+    el.className = 'conf';
+    const size = 4 + Math.random() * 8;
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${size}px; height:${size}px;
+      background:${CONF_COLORS[Math.floor(Math.random()*CONF_COLORS.length)]};
+      border-radius:${Math.random()>.5?'50%':'0'};
+      --dur:${1.2+Math.random()*.8}s;
+      --delay:${Math.random()*.5}s;
+    `;
+    box.appendChild(el);
+  }
+  setTimeout(() => { box.innerHTML = ''; }, 2500);
+}
+
+function shareResult(val) {
+  const text = `According to flippa.lol, my website is worth ${val}. I cannot stop laughing. flippa.lol`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.result-share');
+      if (btn) { btn.textContent = '✅ Copied!'; setTimeout(() => { btn.textContent = '📋 Copy Shareable Result'; }, 2500); }
+    });
+  }
+}
+
+function fmtDollars(n) {
+  if (n >= 1e9) return `$${(n/1e9).toFixed(1)}B`;
+  if (n >= 1e6) return `$${(n/1e6).toFixed(1)}M`;
+  if (n >= 1e3) return `$${(n/1e3).toFixed(0)}K`;
+  return `$${n.toFixed(0)}`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const rev = document.getElementById('calc-rev');
+  if (rev) rev.addEventListener('keydown', e => { if (e.key === 'Enter') calculateVal(); });
+});
+
+/* ════════════════════════════════════════════════════════════
+   MODAL
+════════════════════════════════════════════════════════════ */
+function openModal(type, a1, a2) {
+  const overlay = document.getElementById('modal-overlay');
+  const content = document.getElementById('modal-content');
+  const tpl = getModalContent(type, a1, a2);
+  if (!tpl) return;
+  content.innerHTML = tpl;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const firstFocus = document.querySelector('#modal-box input, #modal-box button, #modal-box select');
+  if (firstFocus) setTimeout(() => firstFocus.focus(), 100);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function overlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function submitModal(successType) {
+  const c = document.getElementById('modal-content');
+  if (successType === 'buy') {
+    c.innerHTML = `
+      <div class="modal-success-icon">🎉</div>
+      <div class="modal-title" id="modal-title-el">Offer Submitted</div>
+      <p class="modal-sub">Your offer has been transmitted to our team of zero full-time humans. The seller has been notified via email, and possibly carrier pigeon depending on their notification settings.<br><br>
+      Expected response: <strong style="color:var(--txt)">somewhere between immediately and never</strong><br>
+      Most likely outcome: <strong style="color:var(--red)">"the price is firm"</strong></p>
+      <button class="btn-modal" onclick="closeModal()">I Had a Feeling</button>
+    `;
+  } else {
+    c.innerHTML = `
+      <div class="modal-success-icon">🚀</div>
+      <div class="modal-title" id="modal-title-el">You're Live!</div>
+      <p class="modal-sub">Your listing is now live on flippa.lol. We have notified our database of 3 active buyers. One of them is our founder's father. He is not going to buy it. He has been forwarded 47 listings. He has not bought a single one.<br><br>
+      Expected time to sale: <strong style="color:var(--acc)">eternity</strong><br>
+      Expected sale price: <strong style="color:var(--red)">less than you want</strong></p>
+      <button class="btn-modal" onclick="closeModal()">This Sounds About Right</button>
+    `;
+  }
+}
+
+function getModalContent(type, a1, a2) {
+  const M = {
+    buy: () => `
+      <div class="modal-title" id="modal-title-el">🤝 Make an Offer</div>
+      <p class="modal-sub">You are about to make an offer on <strong style="color:var(--txt)">${a1 || 'this website'}</strong>, currently listed at <strong style="color:var(--acc)">${a2 || 'a meaningful sum'}</strong>.<br><br>Our due diligence team (one part-time intern, working remotely) has confirmed that the domain exists and resolves. That is the full extent of our review.</p>
+      <div class="modal-field"><label class="modal-label" for="m-offer">Your Offer Amount</label><input class="modal-input" type="text" id="m-offer" placeholder="Dream big. They probably won't accept it."></div>
+      <div class="modal-field"><label class="modal-label" for="m-email">Email Address</label><input class="modal-input" type="email" id="m-email" placeholder="you@domain.com"></div>
+      <div class="modal-field"><label class="modal-label" for="m-why">Why You're the Right Owner</label><textarea class="modal-textarea" id="m-why" placeholder="200 words of vision, synergy, and growth potential. 'I will not refresh my own analytics' is a compelling differentiator."></textarea></div>
+      <button class="btn-modal" onclick="submitModal('buy')">Submit Offer 🚀</button>
+      <p class="modal-disclaimer">By submitting, you agree to absolutely nothing. This is a parody site.</p>
+    `,
+    list: () => `
+      <div class="modal-title" id="modal-title-el">📋 List Your Website</div>
+      <p class="modal-sub">Tell us about the digital asset you'd like to pass on to the next generation of hopeful operators. Phrases like "untapped potential," "strong foundation," "turnkey," "motivated seller," and "pursuing other ventures" are not required, but they do convert significantly better.</p>
+      <div class="modal-field"><label class="modal-label" for="m-url">Website URL</label><input class="modal-input" type="text" id="m-url" placeholder="yoursite.com"></div>
+      <div class="modal-field"><label class="modal-label" for="m-price">Asking Price</label><input class="modal-input" type="text" id="m-price" placeholder="Dream very big. Round up generously."></div>
+      <div class="modal-field"><label class="modal-label" for="m-rev">Monthly Revenue</label><input class="modal-input" type="text" id="m-rev" placeholder="Round up. We trust you. (We do not verify.)"></div>
+      <div class="modal-field"><label class="modal-label" for="m-reason">Reason for Selling</label><select class="modal-select" id="m-reason"><option>Pursuing other ventures</option><option>Lifestyle change</option><option>The site has defeated me</option><option>I need money for a different idea</option><option>My therapist said it's time to let go</option><option>Other ventures (same as option 1)</option></select></div>
+      <div class="modal-field"><label class="modal-label" for="m-desc">Description (Use Powerful Language)</label><textarea class="modal-textarea" id="m-desc" placeholder="e.g. 'Content-ready, monetization-optimized digital asset with a loyal audience, established domain authority, and significant untapped upside for the right operator.'"></textarea></div>
+      <button class="btn-modal" onclick="submitModal('list')">List It! (Nothing Will Happen)</button>
+      <p class="modal-disclaimer">Your listing goes live instantly. "Live" means it appears in our database. We have 3 active buyers. One is our founder's dad.</p>
+    `,
+    about: () => `
+      <div class="modal-title" id="modal-title-el">About flippa.lol</div>
+      <p class="modal-sub">flippa.lol is a parody website. It is not affiliated with Flippa.com in any capacity.<br><br>
+      It lovingly satirizes the culture, vocabulary, and valuation methodology of website marketplace listings — the vibes-based pricing, the creative traffic reporting, the eternal optimism of "just needs the right owner," the universally applied "pursuing other ventures," and the 40× revenue multiple that turns a $25/month blog into a $12,000 asset.<br><br>
+      If you want to actually buy or sell a digital business, <strong style="color:var(--acc)">flippa.com</strong> is a legitimate platform that does exactly that. They are not jokes. We are entirely jokes.<br><br>
+      The jokes, to be clear, are made with affection. Anyone who has navigated a website marketplace transaction will recognize every single one of them.</p>
+      <button class="btn-modal" onclick="closeModal()">Got It</button>
+    `,
+    press: () => `
+      <div class="modal-title" id="modal-title-el">📰 Press</div>
+      <p class="modal-sub" style="line-height:2.2">
+        <em>"I cannot believe this exists."</em><br><small style="color:var(--m2)">— TechCrunch (we assume)</small><br><br>
+        <em>"A valuation calculator that just multiplies by 40. That's basically accurate."</em><br><small style="color:var(--m2)">— Forbes (probably)</small><br><br>
+        <em>"This is what the internet was designed for."</em><br><small style="color:var(--m2)">— Hacker News (before the flags)</small><br><br>
+        <em>"I've listed on Flippa. Every joke on this site is true."</em><br><small style="color:var(--m2)">— Anonymous entrepreneur, r/entrepreneur</small><br><br>
+        <em>"You're not wrong."</em><br><small style="color:var(--m2)">— My dad, who was forwarded 47 listings and never bought one</small>
+      </p>
+      <button class="btn-modal" onclick="closeModal()">Incredible Coverage</button>
+    `,
+    parody: () => `
+      <div class="modal-title" id="modal-title-el">⚠️ Parody Disclaimer</div>
+      <p class="modal-sub">flippa.lol is a parody website. Everything on it is fictional.</p>
+      <ul style="font-size:13px;color:var(--m1);line-height:2.2;list-style:none;padding:0;margin-bottom:20px">
+        <li>→ All listings are made up</li>
+        <li>→ All testimonials are fictional</li>
+        <li>→ All statistics are jokes</li>
+        <li>→ All revenue figures are invented</li>
+        <li>→ No websites were bought, sold, or harmed</li>
+        <li>→ The $420,000 avocado toast database is not real</li>
+        <li>→ The 40× calculator is a parody (and also accurate)</li>
+        <li>→ This site is not affiliated with Flippa.com in any way</li>
+      </ul>
+      <p style="font-size:12px;color:var(--m2)">Flippa.com is a real, legitimate business and this site has nothing to do with them.</p>
+      <button class="btn-modal" onclick="closeModal()">Understood, Unfortunately</button>
+    `,
+    terms: () => `
+      <div class="modal-title" id="modal-title-el">Terms of Service</div>
+      <p class="modal-sub" style="line-height:2.1">
+        By using flippa.lol you agree that:<br><br>
+        1. This website is a parody and nothing on it is real<br>
+        2. You will not actually try to purchase AvocadoToastDatabase.com for $420,000<br>
+        3. The valuation calculator is not financial advice<br>
+        4. "Pursuing other ventures" means "this website defeated me"<br>
+        5. The three active buyers in our database include our founder's father<br>
+        6. These terms are also a joke<br>
+        7. Everything is a joke<br>
+        8. You are going to be fine<br><br>
+        <small style="color:var(--m2)">These "terms" have no legal standing and were written for comedic purposes.</small>
+      </p>
+      <button class="btn-modal" onclick="closeModal()">I Accept These Fake Terms</button>
+    `,
+    privacy: () => `
+      <div class="modal-title" id="modal-title-el">Privacy Policy</div>
+      <p class="modal-sub">flippa.lol collects absolutely zero data about you. We are a static HTML file. We have no backend, no database, no analytics, and no mechanism to collect or store any personal information.<br><br>
+      We cannot sell your data because we do not have your data. We are very proud of this. In a world of comprehensive surveillance capitalism, we are simply a jokes website in a single file.<br><br>
+      The "List a Website" form goes nowhere. The "Buy Now" buttons do nothing. The "1 active buyers browsing" counter is a random number that increments on a timer. We want to be very transparent about all of this.<br><br>
+      <strong style="color:var(--acc)">GDPR status:</strong> There is nothing to consent to. You're fine.</p>
+      <button class="btn-modal" onclick="closeModal()">This Is Actually Refreshing</button>
+    `,
+    'blog-about': () => `
+      <div class="modal-title" id="modal-title-el">The flippa.lol Blog</div>
+      <p class="modal-sub">Our editorial team of one produces industry-leading content on topics including:<br><br>
+      → The philosophy of arbitrary revenue multiples<br>
+      → Creative synonyms for "abandoned website"<br>
+      → The lifecycle of seller optimism (denial → listing → price reduction → removal)<br>
+      → Due diligence: how little is too little?<br>
+      → Case studies in describing broken features as design decisions<br><br>
+      All articles are fictional. All advice is satirical. Any resemblance to actual listing strategy is intentional and constitutes the joke.</p>
+      <button class="btn-modal" onclick="closeModal()">Subscribe (to Nothing)</button>
+    `,
+    'blog-post': () => `
+      <div class="modal-title" id="modal-title-el">${a1 || 'Blog Post'}</div>
+      <p class="modal-sub">${a2 || ''}<br><br>
+      <em style="color:var(--m2)">This article is fictional content created for satirical purposes. Any resemblance to actual listing advice is intentional.</em></p>
+      <div style="border-top:1px solid var(--b1);padding-top:20px;margin-top:8px">
+        <p style="font-size:13px;color:var(--m1);line-height:1.9">Lorem ipsum... just kidding. This is a parody site. The blog post doesn't exist any more than the $420,000 avocado toast database does.<br><br>The title was the joke. You've read it. That was the whole thing. We hope it delivered.</p>
+      </div>
+      <button class="btn-modal" onclick="closeModal()">Worth the Click</button>
+    `,
+    filter: () => `
+      <div class="modal-title" id="modal-title-el">🔍 Advanced Filters</div>
+      <p class="modal-sub">Narrow your search with our powerful filtering system. Note: all filters return the same listings. This is the authentic marketplace experience.</p>
+      <div class="modal-field"><label class="modal-label">Category</label><select class="modal-select"><option>Any (they are all vibes)</option><option>Content / Blog (just needs SEO)</option><option>SaaS (pre-revenue, strategic phase)</option><option>Crypto (moon soon, allegedly)</option><option>Niche (rubber ducks, guitar tabs, etc.)</option></select></div>
+      <div class="modal-field"><label class="modal-label">Monthly Revenue</label><select class="modal-select"><option>$0 – Pre-Revenue (most of them)</option><option>$1–$50/mo (promising trajectory)</option><option>$50–$200/mo (unicorn territory)</option><option>$200+/mo (may not exist)</option></select></div>
+      <div class="modal-field"><label class="modal-label">Asking Price</label><select class="modal-select"><option>Overvalued – Astronomically Overvalued</option><option>Aggressively Overvalued</option><option>Merely Very Overvalued</option><option>Sort of Reasonable (not available)</option></select></div>
+      <div class="modal-field"><label class="modal-label">Seller Status</label><select class="modal-select"><option>Pursuing Other Ventures (all sellers)</option><option>Lifestyle Change (also all sellers)</option><option>Motivated Seller (definitely all sellers)</option></select></div>
+      <button class="btn-modal" onclick="closeModal()">Apply Filters (Decorative)</button>
+    `,
+  };
+  return M[type] ? M[type]() : null;
+}
+
+/* ════════════════════════════════════════════════════════════
+   LIVE COUNTER (FAKE)
+════════════════════════════════════════════════════════════ */
+function startLiveCounter() {
+  const el = document.getElementById('live-num');
+  if (!el) return;
+  let n = 847;
+  setInterval(() => {
+    n += Math.floor(Math.random() * 7) - 3;
+    n = Math.max(800, Math.min(950, n));
+    el.textContent = n.toLocaleString();
+  }, 3500);
+}
+
+/* ════════════════════════════════════════════════════════════
+   MOBILE MENU
+════════════════════════════════════════════════════════════ */
+function toggleMenu() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  const isOpen = menu.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  btn.setAttribute('aria-expanded', String(isOpen));
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
+function closeMenu() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.remove('open');
+  btn.classList.remove('open');
+  btn.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+/* ════════════════════════════════════════════════════════════
+   NAV SCROLL SPY
+════════════════════════════════════════════════════════════ */
+function setupNavScrollSpy() {
+  const sections = ['listings','calculator','how','testimonials','faq'];
+  const links = document.querySelectorAll('.nav-links a');
+  const hrefs = ['#listings','#calculator','#how','#testimonials','#faq'];
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = '#' + entry.target.id;
+        links.forEach((l, i) => l.classList.toggle('active', hrefs[i] === id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) obs.observe(el);
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════════════════════════ */
+function setupScrollReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+/* ════════════════════════════════════════════════════════════
+   SCROLL TO TOP BUTTON
+════════════════════════════════════════════════════════════ */
+function setupScrollToTop() {
+  const btn = document.getElementById('stt');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+}
+</script>
+</body>
+</html>
